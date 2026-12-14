@@ -8,7 +8,7 @@
 
   const DATA_DIR = 'data/';
   const DIMS = ['卫生', '设施', '环境', '服务'];
-  const DIM_COLORS = { '卫生': '#007AFF', '设施': '#FF3B30', '环境': '#34C759', '服务': '#AF52DE', '总分': '#8E8E93' };
+  const DIM_COLORS = { '卫生': '#6B87A2', '设施': '#B07979', '环境': '#7C9678', '服务': '#917FA8', '总分': '#8E8E93' };
   const DIM_LABELS = { '卫生': '卫生', '设施': '设施', '环境': '环境', '服务': '服务', '总分': '总分' };
 
   let D = {}; // all loaded data
@@ -357,7 +357,7 @@
       yAxis: { type: 'category', data: names, inverse: true, axisLabel: { fontSize: 13 } },
       series: [{
         type: 'bar', data: counts, barWidth: 22,
-        itemStyle: { borderRadius: [0, 6, 6, 0], color: '#007AFF' },
+        itemStyle: { borderRadius: [0, 6, 6, 0], color: '#6B87A2' },
         label: { show: true, position: 'right', fontSize: 12, color: '#6C6C70' }
       }]
     }));
@@ -397,7 +397,7 @@
       yAxis: { type: 'category', data: names, inverse: true, axisLabel: { fontSize: 12 } },
       series: [{
         type: 'bar', data: counts, barWidth: 18,
-        itemStyle: { borderRadius: [0, 6, 6, 0], color: '#34C759' },
+        itemStyle: { borderRadius: [0, 6, 6, 0], color: '#7C9678' },
         label: { show: true, position: 'right', fontSize: 12, color: '#6C6C70' }
       }]
     }));
@@ -445,8 +445,8 @@
           }),
           geo: {
             map: 'xiamen', roam: false, zoom: 1.1,
-            itemStyle: { areaColor: '#E5E5EA', borderColor: '#C7C7CC', borderWidth: 1 },
-            emphasis: { itemStyle: { areaColor: '#D1D1D6' }, label: { show: false } },
+            itemStyle: { areaColor: '#E8E8ED', borderColor: '#C7C7CC', borderWidth: 1 },
+            emphasis: { itemStyle: { areaColor: '#D9D9DE' }, label: { show: false } },
             label: { show: true, fontSize: 11, color: '#8E8E93' }
           },
           series: [{
@@ -469,7 +469,7 @@
               detail += '<div style="font-size:13px;color:#8E8E93;margin-bottom:8px">品类构成：</div>';
               detail += '<div style="display:flex;flex-wrap:wrap;gap:6px">';
               Object.keys(zone.category_mix).forEach(function (cat) {
-                detail += '<span style="background:rgba(0,122,255,0.08);padding:2px 8px;border-radius:6px;font-size:12px">' + cat + ' ' + zone.category_mix[cat] + '</span>';
+                detail += '<span style="background:rgba(107,135,162,0.14);padding:2px 8px;border-radius:6px;font-size:12px">' + cat + ' ' + zone.category_mix[cat] + '</span>';
               });
               detail += '</div>';
             }
@@ -486,10 +486,10 @@
   function meanToColor(mean, min, max) {
     if (mean === null) return '#8E8E93';
     var t = max > min ? (mean - min) / (max - min) : 0.5;
-    // Blue (low) to Green (high)
-    var r = Math.round(0 + t * 52);
-    var g = Math.round(122 + t * (199 - 122));
-    var b = Math.round(255 - t * (255 - 89));
+    // Morandi dusty blue (low) to sage (high)
+    var r = Math.round(107 + t * (124 - 107));
+    var g = Math.round(135 + t * (150 - 135));
+    var b = Math.round(162 - t * (162 - 120));
     return 'rgb(' + r + ',' + g + ',' + b + ')';
   }
 
@@ -582,7 +582,7 @@
       yAxis: { type: 'category', data: labels, splitArea: { show: false }, axisLabel: { fontSize: 12 } },
       visualMap: {
         min: 0.9, max: 1, calculable: false, orient: 'vertical', right: 0, top: 'center',
-        inRange: { color: ['#E5E5EA', '#007AFF'] }, textStyle: { fontSize: 11 }
+        inRange: { color: ['#E8E8ED', '#6B87A2'] }, textStyle: { fontSize: 11 }
       },
       series: [{
         type: 'heatmap', data: data,
@@ -658,7 +658,7 @@
         label: { show: true, position: 'right', fontSize: 12, color: '#6C6C70', formatter: function (p) { return fmt(p.value, currentMetric === 'shapley_r2_share' ? 1 : 3); } },
         markLine: currentMetric === 'raw' ? {
           silent: true, symbol: 'none',
-          data: [{ xAxis: values[2], lineStyle: { color: '#34C759', type: 'dashed', width: 1 }, label: { formatter: '环境', fontSize: 11 } }]
+          data: [{ xAxis: values[2], lineStyle: { color: '#7C9678', type: 'dashed', width: 1 }, label: { formatter: '环境', fontSize: 11 } }]
         } : undefined
       }]
     });
@@ -765,13 +765,13 @@
       html += '<div style="font-size:13px;color:#6C6C70;margin-bottom:4px">正面词：</div>';
       html += '<div style="display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px">';
       (dd.positive || []).forEach(function (t) {
-        html += '<span style="background:rgba(52,199,89,0.1);padding:2px 8px;border-radius:6px;font-size:12px;color:#34C759">' + t + '</span>';
+        html += '<span style="background:rgba(124,150,120,0.18);padding:2px 8px;border-radius:6px;font-size:12px;color:#5F7A5C">' + t + '</span>';
       });
       html += '</div>';
       html += '<div style="font-size:13px;color:#6C6C70;margin-bottom:4px">负面词：</div>';
       html += '<div style="display:flex;flex-wrap:wrap;gap:4px">';
       (dd.negative || []).forEach(function (t) {
-        html += '<span style="background:rgba(255,59,48,0.1);padding:2px 8px;border-radius:6px;font-size:12px;color:#FF3B30">' + t + '</span>';
+        html += '<span style="background:rgba(176,121,121,0.18);padding:2px 8px;border-radius:6px;font-size:12px;color:#A06B6B">' + t + '</span>';
       });
       html += '</div></div>';
     });
@@ -861,7 +861,7 @@
         yAxis: { type: 'value', name: '负面率(%)', nameFontSize: 12, axisLabel: { fontSize: 11 } },
         series: [{
           type: 'scatter', data: scatterData, symbolSize: 5,
-          itemStyle: { color: 'rgba(255,59,48,0.4)' }
+          itemStyle: { color: 'rgba(176,121,121,0.45)' }
         }]
       }));
     }
@@ -909,7 +909,7 @@
       yAxis: { type: 'category', data: names, inverse: true, axisLabel: { fontSize: 13 } },
       series: [{
         type: 'bar', data: values, barWidth: 26,
-        itemStyle: { borderRadius: [0, 6, 6, 0], color: function (p) { return values[p.dataIndex] === null ? '#E5E5EA' : colors[p.dataIndex]; } },
+        itemStyle: { borderRadius: [0, 6, 6, 0], color: function (p) { return values[p.dataIndex] === null ? '#E8E8ED' : colors[p.dataIndex]; } },
         label: { show: true, position: 'right', fontSize: 12, color: '#6C6C70', formatter: function (p) { return p.value === null ? '已剔除' : fmt(p.value, 3); } }
       }]
     });
@@ -932,7 +932,7 @@
     // Build category cards
     var html = '';
     cats.forEach(function (c, i) {
-      var color = DIM_COLORS[c.dominant] || '#007AFF';
+      var color = DIM_COLORS[c.dominant] || '#6B87A2';
       html += '<div class="cat-card" data-idx="' + i + '" onclick="selectCategory(' + i + ')">';
       html += '<div class="cat-name">' + c.name + '</div>';
       html += '<div class="cat-n">N = ' + c.n + '</div>';
@@ -984,7 +984,7 @@
         markPoint: {
           data: [{ type: 'max', name: '主导' }],
           symbol: 'pin', symbolSize: 40,
-          itemStyle: { color: colors[names.indexOf(c.dominant)] || '#007AFF' },
+          itemStyle: { color: colors[names.indexOf(c.dominant)] || '#6B87A2' },
           label: { fontSize: 11, color: '#fff' }
         }
       }]
@@ -1007,7 +1007,7 @@
       { title: 'Shapley R² 分解', body: '基于 LMG (Lindeman, Merenda, Gold) 方法，将 R² 按所有可能的变量加入顺序进行平均分解。四维占比：环境 25.5%、设施 25.3%、卫生 25.0%、服务 24.2%，差异极小。' },
       { title: 'VIF 共线性诊断', body: '方差膨胀因子 VIF = 1/(1-R²ᵢ)，其中 R²ᵢ 为第 i 个分项对其余三个分项回归的决定系数。VIF 范围 9.6–23.4，均远超 5 的常用阈值，说明存在严重共线性。服务 VIF 最小 (9.6)，偏相关最高 (0.693)。' },
       { title: '情感规则与词典', body: '基于规则的情感分析：四维关键词词典匹配维度；正面/负面词表判断极性；否定词（不/没/无/未/别）反转极性；程度词（很/非常/太/特别/有点）加权；转折词（但/不过/然而）后分句重新计算极性。规则 baseline + LLM few-shot 补充隐含表达。一句多维度分别标注；同维度多极性取证据最强并记置信度。' },
-      { title: '人工抽检', body: '计划抽检 200–300 条标注结果，报告一致率与 Cohen\'s Kappa。<span style="color:#FF9500">当前状态：待补</span>。' },
+      { title: '人工抽检', body: '计划抽检 200–300 条标注结果，报告一致率与 Cohen\'s Kappa。<span style="color:#C0946F">当前状态：待补</span>。' },
       { title: '样本偏差', body: '样本为厦门同城住宿的便利样本，非随机抽样。仅覆盖携程与 Trip.com 平台，未包含 Airbnb、美团、飞猪等其他 OTA。点评以好评为主 (86.6%)，差评比例有限 (3.7%)，可能低估负面体验的维度分布。' },
       { title: '截面数据不能识别因果', body: '本研究为截面数据，无法识别时间先后与因果方向。R²=0.9936 与四系数之和≈0.992 说明总分由分项确定性合成，回归接近反解平台加权函数。系数应解读为"平台合成权重近似"，而非边际支付意愿或因果效应。' },
       { title: '跨平台评分差异', body: '携程与 Trip.com 的评分体系可能存在差异（如 5 分制 vs 10 分制转换、评价维度定义等）。本研究统一为 5 分制，但跨平台比较需谨慎。' }

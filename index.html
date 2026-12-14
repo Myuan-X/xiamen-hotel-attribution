@@ -48,17 +48,22 @@
 
 <!-- S0: Cover -->
 <section class="section" id="s0">
-  <div class="hero-center">
-    <div class="hero-title">厦门同城住宿满意度<br>分项归因</div>
-    <div class="hero-subtitle">基于 695 家住宿与 34,159 条在线点评</div>
-    <div class="number-cards" id="coverNumbers">
-      <div class="number-card"><div class="num" data-count="695">0</div><div class="label">家住宿</div></div>
-      <div class="number-card"><div class="num" data-count="34159">0</div><div class="label">条在线点评</div></div>
-      <div class="number-card"><div class="num" data-count="6">0</div><div class="label">个品类</div></div>
-    </div>
-    <div class="hero-line">
-      不是评"哪家最好"，而是回答三个问题：四维中谁是普遍短板？<br>
-      平台合成权重谁最高？不同品类"先改哪项"是否一致？
+  <div class="hero-cover">
+    <div class="hero-photo"></div>
+    <div class="hero-scrim"></div>
+    <div class="hero-center">
+      <div class="hero-eyebrow">Xiamen · Stay Satisfaction Study</div>
+      <div class="hero-title">厦门同城住宿满意度<br>分项归因</div>
+      <div class="hero-subtitle">基于 695 家住宿与 34,159 条在线点评</div>
+      <div class="number-cards" id="coverNumbers">
+        <div class="number-card"><div class="num" data-count="695">0</div><div class="label">家住宿</div></div>
+        <div class="number-card"><div class="num" data-count="34159">0</div><div class="label">条在线点评</div></div>
+        <div class="number-card"><div class="num" data-count="6">0</div><div class="label">个品类</div></div>
+      </div>
+      <div class="hero-line">
+        不是评"哪家最好"，而是回答三个问题：四维中谁是普遍短板？<br>
+        平台合成权重谁最高？不同品类"先改哪项"是否一致？
+      </div>
     </div>
   </div>
   <div class="data-source">数据溯源：sample_summary.json → n_stays, n_reviews</div>
@@ -66,6 +71,7 @@
 
 <!-- S1: Question -->
 <section class="section" id="s1">
+  <div class="section-eyebrow">01 · Research Questions</div>
   <div class="section-title">研究问题</div>
   <div class="section-lead">OTA 平台把住宿体验拆成四个分项评分。预算有限时，先修哪一项？</div>
   <div class="card-row" id="dimCards">
@@ -91,6 +97,7 @@
 
 <!-- S2: Data Funnel -->
 <section class="section" id="s2">
+  <div class="section-eyebrow">02 · Data Pipeline</div>
   <div class="section-title">数据从哪来</div>
   <div class="section-lead">携程移动端 + Trip.com 12 个多语言站点 · review_id 全局去重</div>
   <div class="card">
@@ -114,6 +121,7 @@
 
 <!-- S3: Sample Structure -->
 <section class="section" id="s3">
+  <div class="section-eyebrow">03 · Sample Overview</div>
   <div class="section-title">样本结构</div>
   <div class="l-two-col">
     <div class="card">
@@ -132,9 +140,10 @@
 
 <!-- S3b: Map -->
 <section class="section" id="s3b">
+  <div class="section-eyebrow">04 · Spatial Pattern</div>
   <div class="section-title">空间分布</div>
   <div class="section-lead">供给集中在岛内南部海岸，但供给密集 ≠ 高分</div>
-  <div class="l-two-col">
+  <div class="l-two-col bento-wide">
     <div class="card" style="padding:var(--sp-16)">
       <div class="chart-container wide" id="chartMap"></div>
       <div class="map-legend">
@@ -153,6 +162,7 @@
 
 <!-- S4: Weakness -->
 <section class="section" id="s4">
+  <div class="section-eyebrow">05 · Weak Spot</div>
   <div class="section-title">设施是多数住宿的短板</div>
   <div class="l-two-col">
     <div class="card">
@@ -192,6 +202,7 @@
 
 <!-- S5: Correlation -->
 <section class="section" id="s5">
+  <div class="section-eyebrow">06 · Collinearity</div>
   <div class="section-title">分项之间高度共线</div>
   <div class="section-lead">不能简单看相关系数——按 0.95 门槛四项会被同时剔除</div>
   <div class="card">
@@ -213,6 +224,7 @@
 
 <!-- S6: Regression -->
 <section class="section" id="s6">
+  <div class="section-eyebrow">07 · Regression &amp; Importance</div>
   <div class="section-title">回归系数与四种重要性</div>
   <div class="section-lead">强共线下没有唯一"最重要分项"，仅使用 Bootstrap 稳定排序</div>
   <div class="card">
@@ -222,7 +234,7 @@
       <button class="segmented-option" data-metric="partial_corr">偏相关</button>
       <button class="segmented-option" data-metric="shapley_r2_share">Shapley</button>
     </div>
-    <div class="l-two-col">
+    <div class="l-two-col bento-wide">
       <div>
         <div class="chart-container" id="chartRegression"></div>
         <div id="metricExplain" style="font-size:var(--body-aux);color:var(--text-secondary);margin-top:var(--sp-8);min-height:40px"></div>
@@ -251,6 +263,7 @@
 
 <!-- S7: Review Text -->
 <section class="section" id="s7">
+  <div class="section-eyebrow">08 · Text Evidence</div>
   <div class="section-title">评论文本归因</div>
   <div class="section-lead">文本不进入主 OLS，只检验平台分项短板在文本侧是否同向</div>
   <div class="l-two-col">
@@ -320,6 +333,7 @@
 
 <!-- S8: Identification Boundary -->
 <section class="section" id="s8">
+  <div class="section-eyebrow">09 · Identification</div>
   <div class="section-title">识别边界</div>
   <div class="section-lead">这不是因果识别</div>
   <div class="card">
@@ -353,6 +367,7 @@
 
 <!-- S9: Robustness -->
 <section class="section" id="s9">
+  <div class="section-eyebrow">10 · Robustness</div>
   <div class="section-title">结论是否稳健</div>
   <div class="card">
     <div class="segmented-control" id="robustControl">
@@ -362,7 +377,7 @@
       <button class="segmented-option" data-idx="3">仅思明区</button>
       <button class="segmented-option" data-idx="4">剔除设施</button>
     </div>
-    <div class="l-two-col">
+    <div class="l-two-col bento-wide">
       <div>
         <div class="chart-container" id="chartRobustness"></div>
       </div>
@@ -381,6 +396,7 @@
 
 <!-- S10: Category Heterogeneity -->
 <section class="section" id="s10">
+  <div class="section-eyebrow">11 · Heterogeneity</div>
   <div class="section-title">不同品类"先改哪项"并不一致</div>
   <div class="card">
     <div class="card-title">点击品类查看系数</div>
@@ -395,6 +411,7 @@
 
 <!-- S11: Conclusions -->
 <section class="section" id="s11">
+  <div class="section-eyebrow">12 · Implications</div>
   <div class="section-title">管理启示</div>
   <div class="recommendation-cards">
     <div class="rec-card">
@@ -423,6 +440,7 @@
 
 <!-- S12: Appendix -->
 <section class="section" id="s12">
+  <div class="section-eyebrow">13 · Appendix</div>
   <div class="section-title">方法附录与局限</div>
   <div id="appendixContainer"></div>
 </section>
