@@ -1,0 +1,28 @@
+{
+  "raw_reviews": 34159,
+  "after_dedup": 34159,
+  "hotels": 695,
+  "avg_reviews_per_hotel": 49.1,
+  "languages": {
+    "zh": 28496,
+    "en": 4091,
+    "ko": 328,
+    "ja": 280,
+    "ru": 199,
+    "fr": 195,
+    "th": 157,
+    "de": 113,
+    "es": 83,
+    "it": 75,
+    "id": 68,
+    "vi": 63,
+    "nl": 8,
+    "pt": 1,
+    "tr": 1,
+    "pl": 1
+  },
+  "labeled_sentences": null,
+  "human_check_n": null,
+  "agreement": null,
+  "kappa": null
+}

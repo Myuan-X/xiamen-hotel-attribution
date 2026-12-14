@@ -1,0 +1,74 @@
+{
+  "categories": [
+    {
+      "name": "民宿/客栈",
+      "n": 213,
+      "mean_total": 4.47,
+      "coefficients": {
+        "卫生": 0.208,
+        "设施": 0.247,
+        "环境": 0.286,
+        "服务": 0.248
+      },
+      "dominant": "环境",
+      "r2": 0.996,
+      "significance_note": null
+    },
+    {
+      "name": "精品/商务酒店",
+      "n": 171,
+      "mean_total": 4.481,
+      "coefficients": {
+        "卫生": 0.224,
+        "设施": 0.224,
+        "环境": 0.283,
+        "服务": 0.266
+      },
+      "dominant": "环境",
+      "r2": 0.994,
+      "significance_note": null
+    },
+    {
+      "name": "经济/中端连锁",
+      "n": 162,
+      "mean_total": 4.628,
+      "coefficients": {
+        "卫生": 0.282,
+        "设施": 0.163,
+        "环境": 0.254,
+        "服务": 0.299
+      },
+      "dominant": "服务",
+      "r2": 0.974,
+      "significance_note": null
+    },
+    {
+      "name": "高星级酒店",
+      "n": 97,
+      "mean_total": 4.666,
+      "coefficients": {
+        "卫生": 0.143,
+        "设施": 0.233,
+        "环境": 0.318,
+        "服务": 0.236
+      },
+      "dominant": "环境",
+      "r2": 0.936,
+      "significance_note": "卫生系数 0.143 仅 10% 边缘显著 (p=0.08)"
+    },
+    {
+      "name": "公寓/服务式公寓",
+      "n": 48,
+      "mean_total": 4.342,
+      "coefficients": {
+        "卫生": 0.265,
+        "设施": 0.259,
+        "环境": 0.221,
+        "服务": 0.255
+      },
+      "dominant": "卫生",
+      "r2": 0.998,
+      "significance_note": "N=48，样本小，解释谨慎"
+    }
+  ]
+}

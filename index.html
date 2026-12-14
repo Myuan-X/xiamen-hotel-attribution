@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>厦门同城住宿满意度分项归因</title>
+<link rel="stylesheet" href="assets/css/style.css">
+<script src="assets/vendor/echarts.min.js"></script>
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar" id="navbar">
+  <button class="navbar-menu-btn" id="menuBtn" aria-label="目录">☰</button>
+  <span class="navbar-title">厦门同城住宿满意度分项归因</span>
+  <button class="navbar-appendix-btn" onclick="scrollToSection('s12')">方法附录</button>
+</nav>
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu-overlay" id="mobileMenuOverlay" onclick="closeMobileMenu()"></div>
+<div class="mobile-menu" id="mobileMenu"></div>
+
+<!-- Sidebar -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-group-title">研究</div>
+  <a class="sidebar-item" data-target="s0" onclick="scrollToSection('s0')">封面</a>
+  <a class="sidebar-item" data-target="s1" onclick="scrollToSection('s1')">问题</a>
+  <a class="sidebar-item" data-target="s2" onclick="scrollToSection('s2')">数据漏斗</a>
+  <div class="sidebar-group-title">描述</div>
+  <a class="sidebar-item" data-target="s3" onclick="scrollToSection('s3')">样本结构</a>
+  <a class="sidebar-item" data-target="s3b" onclick="scrollToSection('s3b')">空间分布</a>
+  <a class="sidebar-item" data-target="s4" onclick="scrollToSection('s4')">四维短板</a>
+  <div class="sidebar-group-title">归因</div>
+  <a class="sidebar-item" data-target="s5" onclick="scrollToSection('s5')">相关与共线</a>
+  <a class="sidebar-item" data-target="s6" onclick="scrollToSection('s6')">回归与重要性</a>
+  <a class="sidebar-item" data-target="s7" onclick="scrollToSection('s7')">评论归因</a>
+  <a class="sidebar-item" data-target="s8" onclick="scrollToSection('s8')">识别边界</a>
+  <div class="sidebar-group-title">检验</div>
+  <a class="sidebar-item" data-target="s9" onclick="scrollToSection('s9')">稳健性</a>
+  <a class="sidebar-item" data-target="s10" onclick="scrollToSection('s10')">分品类</a>
+  <a class="sidebar-item" data-target="s11" onclick="scrollToSection('s11')">结论</a>
+  <a class="sidebar-item" data-target="s12" onclick="scrollToSection('s12')">方法附录</a>
+</aside>
+
+<!-- Main -->
+<main class="main-content" id="mainContent">
+
+<!-- S0: Cover -->
+<section class="section" id="s0">
+  <div class="hero-center">
+    <div class="hero-title">厦门同城住宿满意度<br>分项归因</div>
+    <div class="hero-subtitle">基于 695 家住宿与 34,159 条在线点评</div>
+    <div class="number-cards" id="coverNumbers">
+      <div class="number-card"><div class="num" data-count="695">0</div><div class="label">家住宿</div></div>
+      <div class="number-card"><div class="num" data-count="34159">0</div><div class="label">条在线点评</div></div>
+      <div class="number-card"><div class="num" data-count="6">0</div><div class="label">个品类</div></div>
+    </div>
+    <div class="hero-line">
+      不是评"哪家最好"，而是回答三个问题：四维中谁是普遍短板？<br>
+      平台合成权重谁最高？不同品类"先改哪项"是否一致？
+    </div>
+  </div>
+  <div class="data-source">数据溯源：sample_summary.json → n_stays, n_reviews</div>
+</section>
+
+<!-- S1: Question -->
+<section class="section" id="s1">
+  <div class="section-title">研究问题</div>
+  <div class="section-lead">OTA 平台把住宿体验拆成四个分项评分。预算有限时，先修哪一项？</div>
+  <div class="card-row" id="dimCards">
+    <div class="card dim-card" data-dim="卫生" style="cursor:pointer;border-top:3px solid var(--dim-hygiene)">
+      <div class="card-title" style="color:var(--dim-hygiene)">卫生</div>
+      <div style="font-size:var(--body-aux);color:var(--text-secondary)">清洁度 · 布草 · 异味</div>
+    </div>
+    <div class="card dim-card" data-dim="设施" style="cursor:pointer;border-top:3px solid var(--dim-facility)">
+      <div class="card-title" style="color:var(--dim-facility)">设施</div>
+      <div style="font-size:var(--body-aux);color:var(--text-secondary)">硬件 · 空调 · 隔音</div>
+    </div>
+    <div class="card dim-card" data-dim="环境" style="cursor:pointer;border-top:3px solid var(--dim-environment)">
+      <div class="card-title" style="color:var(--dim-environment)">环境</div>
+      <div style="font-size:var(--body-aux);color:var(--text-secondary)">位置 · 景观 · 交通</div>
+    </div>
+    <div class="card dim-card" data-dim="服务" style="cursor:pointer;border-top:3px solid var(--dim-service)">
+      <div class="card-title" style="color:var(--dim-service)">服务</div>
+      <div style="font-size:var(--body-aux);color:var(--text-secondary)">态度 · 响应 · 退房</div>
+    </div>
+  </div>
+  <div class="boundary-note">主回归因变量是平台总分，自变量是四个分项评分，不是评论文本。文本归因仅做交叉验证。</div>
+</section>
+
+<!-- S2: Data Funnel -->
+<section class="section" id="s2">
+  <div class="section-title">数据从哪来</div>
+  <div class="section-lead">携程移动端 + Trip.com 12 个多语言站点 · review_id 全局去重</div>
+  <div class="card">
+    <div class="pipeline" id="funnelPipeline">
+      <div class="pipeline-step" data-step="collect" onclick="openDrawer('collect')">采集</div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-step" data-step="dedup" onclick="openDrawer('dedup')">去重合并</div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-step" data-step="clean" onclick="openDrawer('clean')">清洗</div>
+      <span class="pipeline-arrow">→</span>
+      <div class="pipeline-step" data-step="classify" onclick="openDrawer('classify')">品类/商圈归类</div>
+    </div>
+    <div class="inset-group">
+      <div class="inset-item"><span class="inset-item-label">住宿总数</span><span class="inset-item-value" id="funnelStays">695</span></div>
+      <div class="inset-item"><span class="inset-item-label">点评总数</span><span class="inset-item-value" id="funnelReviews">34,159</span></div>
+      <div class="inset-item"><span class="inset-item-label">平均条数/店</span><span class="inset-item-value" id="funnelAvg">49.1</span></div>
+    </div>
+  </div>
+  <div class="data-source">数据溯源：review_pipeline.json → raw_reviews, after_dedup, hotels</div>
+</section>
+
+<!-- S3: Sample Structure -->
+<section class="section" id="s3">
+  <div class="section-title">样本结构</div>
+  <div class="l-two-col">
+    <div class="card">
+      <div class="card-title">品类分布</div>
+      <div class="chart-container" id="chartCategory"></div>
+      <div id="categoryMeanDisplay" style="margin-top:var(--sp-8);font-size:var(--body-aux);color:var(--text-secondary);min-height:24px"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">行政区分布</div>
+      <div class="chart-container" id="chartDistrict"></div>
+    </div>
+  </div>
+  <div style="font-size:var(--footnote);color:var(--text-tertiary);margin-top:var(--sp-8)">思明区占 60.4%；青年旅舍 N=4 不单独回归</div>
+  <div class="data-source">数据溯源：sample_summary.json → category_structure, district_structure</div>
+</section>
+
+<!-- S3b: Map -->
+<section class="section" id="s3b">
+  <div class="section-title">空间分布</div>
+  <div class="section-lead">供给集中在岛内南部海岸，但供给密集 ≠ 高分</div>
+  <div class="l-two-col">
+    <div class="card" style="padding:var(--sp-16)">
+      <div class="chart-container wide" id="chartMap"></div>
+      <div class="map-legend">
+        <span>● 气泡大小 = 家数</span>
+        <span>● 颜色 = 总分均值</span>
+        <span style="color:var(--text-tertiary)">商圈示意，非单店点位</span>
+      </div>
+    </div>
+    <div class="card" id="mapInfoCard">
+      <div class="card-title" id="mapZoneName">点击气泡查看商圈</div>
+      <div id="mapZoneDetail" style="color:var(--text-tertiary);font-size:var(--body-aux)">地图上选择商圈查看详情</div>
+    </div>
+  </div>
+  <div class="data-source">数据溯源：map_districts.json → name, n, mean_total, category_mix；地图仅做描述层，不进入回归</div>
+</section>
+
+<!-- S4: Weakness -->
+<section class="section" id="s4">
+  <div class="section-title">设施是多数住宿的短板</div>
+  <div class="l-two-col">
+    <div class="card">
+      <div class="card-title">四维均值 ± 1SD</div>
+      <div class="chart-container" id="chartWeakness"></div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card-title" style="color:var(--dim-facility)">设施短板</div>
+        <div class="inset-group">
+          <div class="inset-item"><span class="inset-item-label">均值</span><span class="inset-item-value">4.468</span></div>
+          <div class="inset-item"><span class="inset-item-label">标准差</span><span class="inset-item-value">0.437</span></div>
+          <div class="inset-item"><span class="inset-item-label">方差</span><span class="inset-item-value">0.1910</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">最弱一维分布</div>
+        <div class="inset-group">
+          <div class="inset-item"><span class="inset-item-label"><span class="dim-tag dim-facility">设施</span></span><span class="inset-item-value">56.0%</span></div>
+          <div class="inset-item"><span class="inset-item-label"><span class="dim-tag dim-hygiene">卫生</span></span><span class="inset-item-value">34.8%</span></div>
+          <div class="inset-item"><span class="inset-item-label"><span class="dim-tag dim-environment">环境</span></span><span class="inset-item-value">6.5%</span></div>
+          <div class="inset-item"><span class="inset-item-label"><span class="dim-tag dim-service">服务</span></span><span class="inset-item-value">2.7%</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">未达 4.5 分占比</div>
+        <div class="inset-group">
+          <div class="inset-item"><span class="inset-item-label"><span class="dim-tag dim-facility">设施</span></span><span class="inset-item-value">43.5%</span></div>
+          <div class="inset-item"><span class="inset-item-label"><span class="dim-tag dim-service">服务</span></span><span class="inset-item-value">27.6%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="conclusion">设施是多数住宿短板，但短板 ≠ 合成权重最高。</div>
+  <div class="data-source">数据溯源：sample_summary.json → dimensions.设施.weakest_share / facility_below_4_5_share</div>
+</section>
+
+<!-- S5: Correlation -->
+<section class="section" id="s5">
+  <div class="section-title">分项之间高度共线</div>
+  <div class="section-lead">不能简单看相关系数——按 0.95 门槛四项会被同时剔除</div>
+  <div class="card">
+    <div class="card-title">相关矩阵热力图</div>
+    <div class="chart-container" id="chartCorrelation"></div>
+  </div>
+  <div class="card">
+    <div class="card-title">共线性诊断</div>
+    <div class="inset-group">
+      <div class="inset-item"><span class="inset-item-label">分项间相关范围</span><span class="inset-item-value">0.924 – 0.969</span></div>
+      <div class="inset-item"><span class="inset-item-label">分项与总分</span><span class="inset-item-value">均 > 0.96</span></div>
+      <div class="inset-item"><span class="inset-item-label">VIF 范围</span><span class="inset-item-value">9.6 – 23.4</span></div>
+      <div class="inset-item"><span class="inset-item-label">服务 VIF 最小</span><span class="inset-item-value">9.6</span></div>
+    </div>
+    <div style="margin-top:var(--sp-16);font-size:var(--body-aux);color:var(--text-secondary)">强共线下，需要偏相关和 VIF 辅助判断，不能仅凭简单相关排序。</div>
+  </div>
+  <div class="data-source">数据溯源：regression_main.json → correlation_matrix, vif</div>
+</section>
+
+<!-- S6: Regression -->
+<section class="section" id="s6">
+  <div class="section-title">回归系数与四种重要性</div>
+  <div class="section-lead">强共线下没有唯一"最重要分项"，仅使用 Bootstrap 稳定排序</div>
+  <div class="card">
+    <div class="segmented-control" id="regMetricControl">
+      <button class="segmented-option active" data-metric="raw">原始系数</button>
+      <button class="segmented-option" data-metric="standardized">标准化</button>
+      <button class="segmented-option" data-metric="partial_corr">偏相关</button>
+      <button class="segmented-option" data-metric="shapley_r2_share">Shapley</button>
+    </div>
+    <div class="l-two-col">
+      <div>
+        <div class="chart-container" id="chartRegression"></div>
+        <div id="metricExplain" style="font-size:var(--body-aux);color:var(--text-secondary);margin-top:var(--sp-8);min-height:40px"></div>
+      </div>
+      <div>
+        <div class="highlight-box">
+          <div class="highlight-title">Bootstrap 稳定性</div>
+          <div class="highlight-body">
+            1000 次重抽样，环境排名第一占 <strong>82.8%</strong><br>
+            环境系数 95% CI：<span style="font-family:var(--font-mono)">[0.246, 0.300]</span>
+          </div>
+        </div>
+        <div class="card" style="margin-top:var(--sp-16)">
+          <div class="card-title">控制变量</div>
+          <div class="inset-group">
+            <div class="inset-item"><span class="inset-item-label">ln(评论数)</span><span class="inset-item-value">0.0024 (p=0.014)</span></div>
+            <div class="inset-item"><span class="inset-item-label">星级</span><span class="inset-item-value">-0.0023 (p=0.150)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="conclusion">环境系数最高且 Bootstrap 排序最稳定，但四者差异在共线下需谨慎解读。</div>
+  <div class="data-source">数据溯源：regression_main.json → raw, standardized, partial_corr, shapley_r2_share; bootstrap_rank.json</div>
+</section>
+
+<!-- S7: Review Text -->
+<section class="section" id="s7">
+  <div class="section-title">评论文本归因</div>
+  <div class="section-lead">文本不进入主 OLS，只检验平台分项短板在文本侧是否同向</div>
+  <div class="l-two-col">
+    <div class="card">
+      <div class="card-title">主模型（评分数据）</div>
+      <div class="inset-group">
+        <div class="inset-item"><span class="inset-item-label">因变量</span><span class="inset-item-value">平台总分</span></div>
+        <div class="inset-item"><span class="inset-item-label">自变量</span><span class="inset-item-value">卫生/设施/环境/服务</span></div>
+        <div class="inset-item"><span class="inset-item-label">控制变量</span><span class="inset-item-value">ln(评论数), 星级</span></div>
+        <div class="inset-item"><span class="inset-item-label">方法</span><span class="inset-item-value">OLS + HC1</span></div>
+      </div>
+      <div style="margin-top:var(--sp-16);font-size:var(--footnote);color:var(--text-tertiary)">评论原文不进入主回归。</div>
+    </div>
+    <div class="card">
+      <div class="card-title">文本管线（交叉验证）</div>
+      <div class="pipeline" id="textPipeline">
+        <div class="pipeline-step" data-step="0">采集去重</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-step" data-step="1">清洗语言</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-step" data-step="2">分句维度</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-step" data-step="3">情感极性</div>
+        <span class="pipeline-arrow">→</span>
+        <div class="pipeline-step" data-step="4">酒店聚合</div>
+      </div>
+      <div id="pipelineDetail" style="font-size:var(--body-aux);color:var(--text-secondary);min-height:40px;margin-top:var(--sp-8)"></div>
+    </div>
+  </div>
+
+  <!-- Dictionary -->
+  <div class="card">
+    <div class="card-title" style="cursor:pointer" onclick="toggleCollapse('dictBody')">
+      四维词典示例 <span style="font-size:var(--footnote);color:var(--text-tertiary);font-weight:400">▸ 点击展开</span>
+    </div>
+    <div class="collapsible-body" id="dictBody">
+      <div class="card-row" id="dictDisplay"></div>
+      <div style="margin-top:var(--sp-16);font-size:var(--footnote);color:var(--text-tertiary)">
+        规则词典示例，实际含同义词扩展与 LLM 补充。否定词（不/没/无）反转极性；程度词（很/非常/太）加权；转折词（但/不过/然而）转折后重算。
+        规则 baseline + LLM few-shot 补隐含 + 人工抽检。一致率/kappa：<span id="humanCheckDisplay">待补</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cross-validation charts -->
+  <div class="section-subtitle" style="margin-top:var(--sp-24)">交叉验证</div>
+  <div class="l-two-col">
+    <div class="card">
+      <div class="card-title">四维负面率</div>
+      <div class="chart-container" id="chartNegRate"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">差评四维提及占比</div>
+      <div class="chart-container" id="chartNegShare"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">设施负面率 vs 设施评分</div>
+    <div class="chart-container" id="chartFacilityScatter"></div>
+    <div style="font-size:var(--footnote);color:var(--text-tertiary);margin-top:var(--sp-8)" id="scatterStats"></div>
+  </div>
+  <div class="boundary-note">
+    统一文案：文本只检验平台分项短板在文本侧是否同向；不一致以评分回归为主，文本只作方向性参考。原因：同源共线、好评偏多差评有限。
+  </div>
+  <div class="data-source">数据溯源：review_pipeline.json, review_agg.json, review_validation.json, review_dictionary.json</div>
+</section>
+
+<!-- S8: Identification Boundary -->
+<section class="section" id="s8">
+  <div class="section-title">识别边界</div>
+  <div class="section-lead">这不是因果识别</div>
+  <div class="card">
+    <div class="big-numbers">
+      <div class="big-number"><div class="bn-value" style="color:var(--blue)">0.9936</div><div class="bn-label">R²</div></div>
+      <div class="big-number"><div class="bn-value" style="color:var(--green)">≈0.992</div><div class="bn-label">四系数之和</div></div>
+    </div>
+    <div class="highlight-box warn" style="margin-top:var(--sp-24)">
+      <div class="highlight-title">总分由四个分项确定性加权合成</div>
+      <div class="highlight-body">
+        回归接近反解平台加权函数。系数是"平台合成权重近似"，不是边际支付意愿，更不是因果效应。<br>
+        <strong>禁止写：</strong>"改环境一定提高总分" &nbsp;|&nbsp; <strong>统一写：</strong>"平台合成权重近似 / 相对权重"
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title" style="cursor:pointer" onclick="toggleCollapse('altBody')">
+      替代方向 <span style="font-size:var(--footnote);color:var(--text-tertiary);font-weight:400">▸ 点击展开</span>
+    </div>
+    <div class="collapsible-body" id="altBody">
+      <div class="inset-group">
+        <div class="inset-item"><span class="inset-item-label">差评率 / 点评增长作为因变量</span></div>
+        <div class="inset-item"><span class="inset-item-label">分项减总分落差</span></div>
+        <div class="inset-item"><span class="inset-item-label">文本维度提及率</span></div>
+        <div class="inset-item"><span class="inset-item-label">时间动态面板</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="data-source">数据溯源：regression_main.json → r2, coef_sum</div>
+</section>
+
+<!-- S9: Robustness -->
+<section class="section" id="s9">
+  <div class="section-title">结论是否稳健</div>
+  <div class="card">
+    <div class="segmented-control" id="robustControl">
+      <button class="segmented-option active" data-idx="0">基准</button>
+      <button class="segmented-option" data-idx="1">剔除&lt;3.0</button>
+      <button class="segmented-option" data-idx="2">点评≥300</button>
+      <button class="segmented-option" data-idx="3">仅思明区</button>
+      <button class="segmented-option" data-idx="4">剔除设施</button>
+    </div>
+    <div class="l-two-col">
+      <div>
+        <div class="chart-container" id="chartRobustness"></div>
+      </div>
+      <div>
+        <div class="inset-group">
+          <div class="inset-item"><span class="inset-item-label">N</span><span class="inset-item-value" id="robN">695</span></div>
+          <div class="inset-item"><span class="inset-item-label">R²</span><span class="inset-item-value" id="robR2">0.9936</span></div>
+        </div>
+        <div id="robNote" style="margin-top:var(--sp-16);font-size:var(--body-aux);color:var(--text-secondary);min-height:40px"></div>
+      </div>
+    </div>
+  </div>
+  <div style="font-size:var(--footnote);color:var(--text-tertiary)">剔除设施 R² 0.9936→0.9908；点评≥300 系数收敛 0.240–0.249</div>
+  <div class="data-source">数据溯源：robustness.json → settings[]</div>
+</section>
+
+<!-- S10: Category Heterogeneity -->
+<section class="section" id="s10">
+  <div class="section-title">不同品类"先改哪项"并不一致</div>
+  <div class="card">
+    <div class="card-title">点击品类查看系数</div>
+    <div class="cat-cards" id="catCards"></div>
+    <div class="chart-container wide" id="chartCategoryReg" style="margin-top:var(--sp-16)"></div>
+    <div id="catSignificanceNote" style="font-size:var(--footnote);color:var(--text-tertiary);margin-top:var(--sp-8);min-height:20px"></div>
+  </div>
+  <div class="conclusion">哪个维度在品类内被标准化得越彻底，越不构成区分度来源。民宿/精品/高星级环境主导；经济连锁服务主导、设施最弱；公寓卫生主导。</div>
+  <div style="font-size:var(--footnote);color:var(--text-tertiary);margin-top:var(--sp-8)">青年旅舍 N=4 未单独回归；高星级卫生 0.143 仅 10% 边缘显著；公寓 N=48 解释谨慎</div>
+  <div class="data-source">数据溯源：category_regression.json → categories[]</div>
+</section>
+
+<!-- S11: Conclusions -->
+<section class="section" id="s11">
+  <div class="section-title">管理启示</div>
+  <div class="recommendation-cards">
+    <div class="rec-card">
+      <div class="rec-icon">🏠</div>
+      <div class="rec-title">民宿/客栈</div>
+      <div class="rec-body">抓环境呈现（位置/景观叙事），同时补设施。环境系数 0.286 主导；设施均值 4.401 偏低。</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">🏢</div>
+      <div class="rec-title">经济/中端连锁</div>
+      <div class="rec-body">预算转向服务流程与清洁标准。服务系数 0.299 主导；设施 0.163 最弱。</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">⭐</div>
+      <div class="rec-title">高星级</div>
+      <div class="rec-body">做位置价值、景观呈现、服务细节。环境 0.318 最高；卫生 0.143 边缘显著。</div>
+    </div>
+    <div class="rec-card">
+      <div class="rec-icon">🏬</div>
+      <div class="rec-title">公寓/服务式公寓</div>
+      <div class="rec-body">建立可核查清洁标准。卫生 0.265 主导；样本小 N=48，解释谨慎。</div>
+    </div>
+  </div>
+  <div class="boundary-note" style="margin-top:var(--sp-24)">注：系数反映平台合成权重近似，非因果效应。管理建议基于品类内相对重要性排序，不构成"改X一定提高总分"的因果承诺。</div>
+</section>
+
+<!-- S12: Appendix -->
+<section class="section" id="s12">
+  <div class="section-title">方法附录与局限</div>
+  <div id="appendixContainer"></div>
+</section>
+
+</main>
+
+<!-- Drawer -->
+<div class="drawer-overlay" id="drawerOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-handle"></div>
+  <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  <div class="drawer-title" id="drawerTitle"></div>
+  <div id="drawerBody" style="font-size:var(--body-aux);color:var(--text-secondary);line-height:1.6"></div>
+</div>
+
+<script src="assets/js/main.js"></script>
+</body>
+</html>

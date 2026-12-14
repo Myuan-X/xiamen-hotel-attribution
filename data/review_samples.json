@@ -1,0 +1,162 @@
+[
+  {
+    "review_id": "1166573979",
+    "sentence_id": null,
+    "dimension": "卫生",
+    "polarity": "positive",
+    "evidence_span": "酒店含有碼頭接引服務，但是家人想邊走邊看風景，自己使用導航也能很輕鬆的找到酒店。前台小哥能夠很耐心的解決我的很多問題，還推薦了當地特色美食，都沒有踩雷，爆好吃！酒店温馨的送上了島上的地圖，真的很奈斯！房間衞生乾淨整潔，對於怕潮濕的人很友好，",
+    "confidence": null
+  },
+  {
+    "review_id": "1732965057",
+    "sentence_id": null,
+    "dimension": "卫生",
+    "polarity": "positive",
+    "evidence_span": "老酒店外觀金碧輝煌.房間己經非常陳舊.設施落後。酒店大堂還是能看出曾經的繁華.門僮服務非常好.毛巾和洛巾還保持老五星級的水準。早餐廳服務非常好.食物出品也還可以。",
+    "confidence": null
+  },
+  {
+    "review_id": "2018832863",
+    "sentence_id": null,
+    "dimension": "卫生",
+    "polarity": "negative",
+    "evidence_span": "入住廈門艾美酒店家庭三人房，體驗完全踩雷。房間設施明顯老舊，多處有磨損痕跡。最離譜的是小童床，床頭直接用毛巾包裹代替正常軟裝，粗糙又不安全；天花板存在滲水問題，潮濕異味明顯，半夜直接被臉上的瘙癢感癢醒，嚴重影響睡眠。作為五星酒店，連基礎的硬",
+    "confidence": null
+  },
+  {
+    "review_id": "1557844311",
+    "sentence_id": null,
+    "dimension": "卫生",
+    "polarity": "negative",
+    "evidence_span": "2025/6/13入住1樓的1010號房間，這間房間是3人房,房間的插座只有浴室內和電熱壺的插座有電，其他插座都無法使用，後來連絡前檯有送來一條延長線，且房間內有嚴重的霉味，住五星級酒店還要靠使用延長線才能讓手機充電，酒店應重視這間房間的線",
+    "confidence": null
+  },
+  {
+    "review_id": "1905328102",
+    "sentence_id": null,
+    "dimension": "卫生",
+    "polarity": "negative",
+    "evidence_span": "酒店大堂敞亮，心裡有點小期待，可上去之後房間卻很小，廁所有乾濕分離和浴缸，但也不盡人意，很失望，所說的山景也就一片雜草\n\n房間內只有一張椅子，我book的雙人床，按理就是兩個人住，點了外賣還要有一個是站著吃\n\n櫃子掉皮掉漆，剛進房間還有一股",
+    "confidence": null
+  },
+  {
+    "review_id": "1788229421",
+    "sentence_id": null,
+    "dimension": "设施",
+    "polarity": "positive",
+    "evidence_span": "房間環境非常好，很乾凈，空調很好用。浴室的沐浴露和洗髮水也很合適，三樓窗外望出去的風景絕美，地理位置不錯，處於島的中心。每天晚上風景都很好看",
+    "confidence": null
+  },
+  {
+    "review_id": "1742744803",
+    "sentence_id": null,
+    "dimension": "设施",
+    "polarity": "positive",
+    "evidence_span": "nice（｡•̀ᴗ-）非常滿意！和家人第一次來鼓浪嶼度假，很幸運選擇了這一家花園別墅，姐姐的熱情接待，讓我們有了賓至如歸的感覺，庭院的花很漂亮，池塘裏有睡蓮和金魚，生機勃勃，環境優美寧靜！房間很大寬敞明亮，裝飾都是嶄新的，沙發抱枕枱燈，還有",
+    "confidence": null
+  },
+  {
+    "review_id": "1854163803",
+    "sentence_id": null,
+    "dimension": "设施",
+    "polarity": "positive",
+    "evidence_span": "酒店整體不錯，位於廈門市中心。雖然遠離海邊，但是去各個景點還比較方便。附近有兩個地鐵站，走着去的距離差不多。離廈門最火的SM商場步行大概10分鐘。酒店的前台辦理入住和退房都很快。酒店的門衞能夠主動幫助運送行李，很好。酒店的早餐品種相對來説比",
+    "confidence": null
+  },
+  {
+    "review_id": "1773182341",
+    "sentence_id": null,
+    "dimension": "设施",
+    "polarity": "positive",
+    "evidence_span": "廈門這家喜來登性價比較高。前台服務態度熱情周到，給人賓至如歸的感覺。床上用品柔軟舒適，房間打掃得很乾凈，隔音效果很好，整體體驗非常滿意。而且酒店地理位置十分優越，交通便利，值得推薦。",
+    "confidence": null
+  },
+  {
+    "review_id": "1042340461",
+    "sentence_id": null,
+    "dimension": "设施",
+    "polarity": "negative",
+    "evidence_span": "浴室去不了水，酒店很舊，太對不起一千多一晚",
+    "confidence": null
+  },
+  {
+    "review_id": "1788229421",
+    "sentence_id": null,
+    "dimension": "环境",
+    "polarity": "positive",
+    "evidence_span": "房間環境非常好，很乾凈，空調很好用。浴室的沐浴露和洗髮水也很合適，三樓窗外望出去的風景絕美，地理位置不錯，處於島的中心。每天晚上風景都很好看",
+    "confidence": null
+  },
+  {
+    "review_id": "1735290131",
+    "sentence_id": null,
+    "dimension": "环境",
+    "polarity": "positive",
+    "evidence_span": "和女朋友來鼓浪嶼遊玩，定了這家露台大床房，到了酒店發現絕對是個驚喜，位置在半山腰，標誌性的景點日光巖就在上面一點點很近，小吃街就在下面不遠處，很方便，進了大門，花園式的別墅很漂亮，庭院很大，拍照很出片，前台姐姐很熱情好客，給我們細心的講解地",
+    "confidence": null
+  },
+  {
+    "review_id": "1656833655",
+    "sentence_id": null,
+    "dimension": "环境",
+    "polarity": "positive",
+    "evidence_span": "這次入住鼓浪嶼鳳凰居花園酒店非常滿意！酒店環境特別温馨，院子佈置得很有特色，很適合拍照打卡。房間乾淨整潔，床睡得很舒服，一覺到天亮。地理位置也很方便，步行就能到日光巖和小吃街，逛累了隨時能回去休息。老闆和工作人員都很熱情，會耐心介紹路線，還",
+    "confidence": null
+  },
+  {
+    "review_id": "1612652651",
+    "sentence_id": null,
+    "dimension": "环境",
+    "polarity": "positive",
+    "evidence_span": "朋友推薦的這家民宿真的很贊！環境清幽雅緻，位置也選得恰到好處，出行方便又能避開喧囂。更讓人驚喜的是店家小哥，熱情又周到，從入住到離開都照顧得特別貼心，服務堪稱一流，必須給個大大的贊～",
+    "confidence": null
+  },
+  {
+    "review_id": "1632511545",
+    "sentence_id": null,
+    "dimension": "环境",
+    "polarity": "positive",
+    "evidence_span": "酒店的位置離中心廣場很久，去島上的很多景點都很方便，滄月的房間就在一樓，比較寬敞。設施都很完善，有洗衣機也有晾衣服的地方",
+    "confidence": null
+  },
+  {
+    "review_id": "1742744803",
+    "sentence_id": null,
+    "dimension": "服务",
+    "polarity": "positive",
+    "evidence_span": "nice（｡•̀ᴗ-）非常滿意！和家人第一次來鼓浪嶼度假，很幸運選擇了這一家花園別墅，姐姐的熱情接待，讓我們有了賓至如歸的感覺，庭院的花很漂亮，池塘裏有睡蓮和金魚，生機勃勃，環境優美寧靜！房間很大寬敞明亮，裝飾都是嶄新的，沙發抱枕枱燈，還有",
+    "confidence": null
+  },
+  {
+    "review_id": "1735290131",
+    "sentence_id": null,
+    "dimension": "服务",
+    "polarity": "positive",
+    "evidence_span": "和女朋友來鼓浪嶼遊玩，定了這家露台大床房，到了酒店發現絕對是個驚喜，位置在半山腰，標誌性的景點日光巖就在上面一點點很近，小吃街就在下面不遠處，很方便，進了大門，花園式的別墅很漂亮，庭院很大，拍照很出片，前台姐姐很熱情好客，給我們細心的講解地",
+    "confidence": null
+  },
+  {
+    "review_id": "1735277091",
+    "sentence_id": null,
+    "dimension": "服务",
+    "polarity": "positive",
+    "evidence_span": "別墅式的酒店非常好，環境優美且寧靜，我是一個人來鼓浪嶼度假，沒想到我訂的房間超出預想的適合我，先説進到院子裏，就喜歡店家精心佈置的拍照打卡的背景牆，小草帽小檸檬拍照片還挺浪漫哦，池塘裏游來游去的小魚很活潑，辦理完入住，前台姐姐給我細心的講解",
+    "confidence": null
+  },
+  {
+    "review_id": "1553807325",
+    "sentence_id": null,
+    "dimension": "服务",
+    "polarity": "positive",
+    "evidence_span": "特別好，鼓浪嶼是朋友推薦我來的，當天在船上隨手訂的，很快就打電話聯繫告訴我路線，離三丘田碼頭不算遠，附近也有很多去處，挺方便的。前台小弟弟也很熱情，幫我拿行李還問我要不要地圖講解，現在天氣熱，提前幫我把空調開了，有問題也隨時回覆幫忙，真的超",
+    "confidence": null
+  },
+  {
+    "review_id": "1538351711",
+    "sentence_id": null,
+    "dimension": "服务",
+    "polarity": "positive",
+    "evidence_span": "1.民宿環境超棒，乾淨整潔，裝修風格獨特，住得很舒服。\n2.自然景觀與視野：窗外環境好，周邊安靜，適合放鬆旅行。\n3.前台態度：前台熱情周到，提供本地攻略，及時解決問題。\n4.細節關懷：床品舒適，體驗感滿分。lou\n5.出行便利：地理位置絕",
+    "confidence": null
+  }
+]

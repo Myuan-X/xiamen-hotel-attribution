@@ -1,0 +1,107 @@
+{
+  "n_stays": 695,
+  "n_reviews": 34159,
+  "avg_reviews_per_stay": 49.1,
+  "dimensions": {
+    "卫生": {
+      "mean": 4.54,
+      "sd": 0.425,
+      "var": 0.181,
+      "weakest_share": 0.348
+    },
+    "设施": {
+      "mean": 4.468,
+      "sd": 0.437,
+      "var": 0.191,
+      "weakest_share": 0.56
+    },
+    "环境": {
+      "mean": 4.521,
+      "sd": 0.431,
+      "var": 0.1858,
+      "weakest_share": 0.065
+    },
+    "服务": {
+      "mean": 4.587,
+      "sd": 0.387,
+      "var": 0.1501,
+      "weakest_share": 0.027
+    }
+  },
+  "total_score": {
+    "mean": 4.528,
+    "sd": 0.41,
+    "var": 0.1685
+  },
+  "facility_below_4_5_share": 0.435,
+  "service_below_4_5_share": 0.276,
+  "category_structure": [
+    {
+      "name": "民宿/客栈",
+      "count": 213,
+      "mean_total": 4.47
+    },
+    {
+      "name": "精品/商务酒店",
+      "count": 171,
+      "mean_total": 4.481
+    },
+    {
+      "name": "经济/中端连锁",
+      "count": 162,
+      "mean_total": 4.628
+    },
+    {
+      "name": "高星级酒店",
+      "count": 97,
+      "mean_total": 4.666
+    },
+    {
+      "name": "公寓/服务式公寓",
+      "count": 48,
+      "mean_total": 4.342
+    },
+    {
+      "name": "青年旅舍",
+      "count": 4,
+      "mean_total": 4.4
+    }
+  ],
+  "district_structure": [
+    {
+      "name": "思明区",
+      "count": 420,
+      "share": 0.6043
+    },
+    {
+      "name": "湖里区",
+      "count": 92,
+      "share": 0.1324
+    },
+    {
+      "name": "集美区",
+      "count": 77,
+      "share": 0.1108
+    },
+    {
+      "name": "同安区",
+      "count": 39,
+      "share": 0.0561
+    },
+    {
+      "name": "翔安区",
+      "count": 25,
+      "share": 0.036
+    },
+    {
+      "name": "海沧区",
+      "count": 22,
+      "share": 0.0317
+    },
+    {
+      "name": "未标注",
+      "count": 20,
+      "share": 0.0288
+    }
+  ]
+}

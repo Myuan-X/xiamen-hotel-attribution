@@ -1,0 +1,14 @@
+{
+  "facility_rating_vs_negative_rate": {
+    "r": -0.3514,
+    "N": 604,
+    "p": 1e-18
+  },
+  "negative_share_by_dimension": {
+    "卫生": 0.0848,
+    "设施": 0.2038,
+    "环境": 0.2849,
+    "服务": 0.2985
+  },
+  "category_negative_pattern": null
+}
